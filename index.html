@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Тренажёр по билетам — История Узбекистана</title>
+  <style>
+    :root{
+      --bg:#070b14;
+      --bg2:#0b1324;
+      --card:#101827;
+      --card2:#141f34;
+      --text:#f4f7fb;
+      --muted:#a7b1c4;
+      --line:rgba(255,255,255,.12);
+      --gold:#ffd56a;
+      --blue:#3b82f6;
+      --ok:#33d17a;
+      --bad:#ff6b6b;
+      --warn:#ffb020;
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+      --r:24px;
+      --max:1280px;
+    }
+
+    body.light{
+      --bg:#f4f6fb;
+      --bg2:#ffffff;
+      --card:#ffffff;
+      --card2:#f7f9ff;
+      --text:#151923;
+      --muted:#667085;
+      --line:rgba(15,23,42,.13);
+      --gold:#c98600;
+      --blue:#2563eb;
+      --shadow:0 16px 36px rgba(15,23,42,.09);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left,rgba(255,213,106,.13),transparent 32%),
+        radial-gradient(circle at top right,rgba(59,130,246,.16),transparent 34%),
+        linear-gradient(180deg,var(--bg),var(--bg2));
+      overflow-x:hidden;
+    }
+
+    button,input,textarea{font:inherit}
+    h1,h2,h3,p,ul,ol{margin-top:0}
+    p,li,td,th{overflow-wrap:anywhere}
+
+    .container{width:min(var(--max),calc(100% - 32px));margin:auto}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(16px);
+      background:color-mix(in srgb,var(--bg) 86%,transparent);
+      border-bottom:1px solid var(--line);
+      padding-top:env(safe-area-inset-top);
+    }
+
+    .topbar-inner{
+      min-height:76px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:12px 0;
+    }
+
+    .brand small{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      margin-bottom:6px;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:clamp(27px,4vw,44px);
+      line-height:1;
+      letter-spacing:-.04em;
+    }
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    button{
+      min-height:44px;
+      border:0;
+      border-radius:999px;
+      padding:11px 16px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.18s;
+    }
+
+    button:hover{transform:translateY(-1px)}
+    button:active{transform:scale(.98)}
+
+    .btn-gold{background:var(--gold);color:#17120a}
+    .btn-blue{background:var(--blue);color:#fff}
+    .btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
+    body.light .btn-ghost{background:#fff}
+
+    .hero{padding:26px 0 18px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .hero-main{padding:26px}
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      margin-bottom:14px;
+    }
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+
+    .lead{
+      font-size:clamp(16px,2vw,19px);
+      line-height:1.68;
+      margin-bottom:0;
+    }
+
+    .lead strong{color:var(--gold)}
+
+    .stats{
+      padding:22px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .stat{
+      background:var(--card2);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .stat .num{
+      font-size:clamp(24px,4vw,32px);
+      font-weight:900;
+      color:var(--gold);
+      margin-bottom:5px;
+    }
+
+    .stat .label{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .panel{padding:0 0 20px}
+    .panel-inner{
+      padding:20px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:14px;
+      align-items:end;
+    }
+
+    .field label{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+
+    input,textarea{
+      width:100%;
+      color:var(--text);
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      border-radius:16px;
+      outline:none;
+    }
+
+    body.light input,body.light textarea{background:#fff}
+    input{min-height:46px;padding:11px 14px}
+    textarea{min-height:118px;padding:13px 14px;resize:vertical;line-height:1.6}
+
+    input:focus,textarea:focus{
+      border-color:var(--gold);
+      box-shadow:0 0 0 4px rgba(255,213,106,.12);
+    }
+
+    .timer{
+      min-width:230px;
+      background:var(--card2);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .timer .time{
+      font-size:30px;
+      font-weight:950;
+      color:var(--gold);
+      font-variant-numeric:tabular-nums;
+      margin-bottom:8px;
+    }
+
+    .timer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+    .archive{padding:0 0 22px}
+    .archive-card{padding:20px}
+
+    .archive-head{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-end;
+      margin-bottom:14px;
+    }
+
+    .archive-head h2{
+      margin:0;
+      font-size:clamp(24px,3vw,34px);
+      letter-spacing:-.03em;
+    }
+
+    .archive-grid{
+      display:grid;
+      grid-template-columns:repeat(10,1fr);
+      gap:10px;
+    }
+
+    .archive-link{
+      text-decoration:none;
+      color:var(--text);
+      background:var(--card2);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      min-height:88px;
+      transition:.18s;
+    }
+
+    .archive-link:hover{transform:translateY(-2px);border-color:var(--gold)}
+    .archive-link.active{background:var(--gold);color:#17120a;border-color:transparent}
+    .archive-link .num{display:block;font-size:27px;font-weight:950}
+    .archive-link .meta{font-size:12px;font-weight:700;opacity:.8}
+
+    .tickets{padding-bottom:42px}
+    .ticket{margin-bottom:22px;padding:22px;scroll-margin-top:105px}
+
+    .ticket-top{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+
+    .ticket h2{
+      margin:0;
+      font-size:clamp(27px,3vw,40px);
+      letter-spacing:-.04em;
+    }
+
+    .ticket-top p{
+      margin:8px 0 0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .ticket-badge{
+      background:var(--blue);
+      color:#fff;
+      border-radius:999px;
+      padding:9px 13px;
+      font-size:13px;
+      font-weight:900;
+    }
+
+    .task-grid{display:grid;gap:16px}
+    .task{
+      background:var(--card2);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+    }
+
+    .task-head{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+
+    .badges{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--muted);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:11px;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+
+    .points{
+      background:var(--gold);
+      color:#17120a;
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:900;
+    }
+
+    .task h3{
+      margin:0 0 10px;
+      font-size:clamp(20px,2.2vw,27px);
+      line-height:1.14;
+    }
+
+    .desc{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+      margin-bottom:12px;
+    }
+
+    .question-box{
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:15px;
+      margin-bottom:12px;
+    }
+
+    body.light .question-box{background:#fff}
+
+    .question-box p,.question-box li{
+      font-size:15px;
+      line-height:1.7;
+      color:var(--text);
+    }
+
+    .question-box ul,.question-box ol{margin:0 0 0 20px;padding:0}
+
+    .student{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .student label{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+
+    .task-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+    .result{
+      display:none;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      font-size:14px;
+      line-height:1.55;
+      background:rgba(255,255,255,.05);
+    }
+
+    .result.show{display:block}
+    .result.ok{border-color:rgba(51,209,122,.55)}
+    .result.mid{border-color:rgba(255,176,32,.6)}
+    .result.bad{border-color:rgba(255,107,107,.6)}
+    .result strong{color:var(--gold)}
+
+    .answer{
+      display:none;
+      margin-top:12px;
+      background:rgba(255,213,106,.08);
+      border:1px solid rgba(255,213,106,.25);
+      border-left:5px solid var(--gold);
+      border-radius:16px;
+      padding:15px;
+    }
+
+    .answer.open,.show-keys .answer{display:block}
+    .answer h4{margin:0 0 9px;color:var(--gold)}
+    .answer p,.answer li{font-size:14px;line-height:1.7;color:var(--text)}
+    .answer ul,.answer ol{margin:0 0 0 18px;padding:0}
+
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{
+      padding:8px 11px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      font-weight:800;
+    }
+
+    .table-wrap{width:100%;overflow:auto;border-radius:14px}
+    .key-table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:620px;
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--line);
+    }
+    body.light .key-table{background:#fff}
+    .key-table th,.key-table td{
+      padding:11px 13px;
+      border-bottom:1px solid var(--line);
+      text-align:left;
+      vertical-align:top;
+      font-size:14px;
+      line-height:1.55;
+    }
+    .key-table th{
+      color:var(--muted);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+    .key-table tr:last-child td{border-bottom:0}
+
+    .footer{
+      padding:0 0 34px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .backtop{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:30;
+      width:48px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:var(--gold);
+      color:#17120a;
+      box-shadow:var(--shadow);
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(10px);
+    }
+    .backtop.show{opacity:1;pointer-events:auto;transform:none}
+
+    .modal{
+      position:fixed;
+      inset:0;
+      z-index:90;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      background:rgba(0,0,0,.55);
+    }
+    .modal.open{display:flex}
+    .modal-box{
+      width:min(860px,100%);
+      max-height:88vh;
+      overflow:auto;
+      background:var(--card);
+      color:var(--text);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .modal-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .modal-head h2{margin:0;font-size:clamp(24px,4vw,32px)}
+    .modal-close{width:44px;height:44px;padding:0;background:var(--card2);color:var(--text);border:1px solid var(--line)}
+    .modal-section{
+      background:var(--card2);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      margin-top:12px;
+    }
+    .modal-section h3{margin:0 0 8px}
+    .modal-section li{line-height:1.65;font-size:14px}
+
+    .report-summary{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .report-box{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+
+    .report-box strong{
+      display:block;
+      font-size:24px;
+      color:var(--gold);
+      margin-bottom:4px;
+    }
+
+    .report-list{display:grid;gap:10px}
+
+    .report-item{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:rgba(255,255,255,.04);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    body.light .report-item{background:#fff}
+
+    .report-item b{color:var(--gold)}
+
+    @media(max-width:1100px){
+      .hero-grid,.panel-inner{grid-template-columns:1fr}
+      .archive-grid{grid-template-columns:repeat(5,1fr)}
+      .timer{min-width:0}
+    }
+
+    @media(max-width:760px){
+      .container{width:min(var(--max),calc(100% - 20px))}
+      .topbar-inner{grid-template-columns:1fr}
+      .actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+      .actions button{width:100%}
+      .hero-main,.stats,.archive-card,.ticket,.panel-inner{padding:16px}
+      .stats{grid-template-columns:1fr 1fr}
+      .archive-grid{grid-template-columns:repeat(2,1fr)}
+      .task-actions{display:grid;grid-template-columns:1fr}
+      .task-actions button{width:100%}
+      .report-summary{grid-template-columns:1fr 1fr}
+    }
+
+    @media(max-width:560px){
+      .brand h1{font-size:29px}
+      .actions,.stats,.report-summary{grid-template-columns:1fr}
+      .timer-actions{grid-template-columns:1fr}
+      .archive-grid{grid-template-columns:1fr 1fr}
+      .ticket-top,.task-head{flex-direction:column}
+    }
+
+    @media(max-width:640px){
+      .responsive-table{min-width:0;border:0;background:transparent}
+      .responsive-table thead{display:none}
+      .responsive-table,.responsive-table tbody,.responsive-table tr,.responsive-table td{display:block;width:100%}
+      .responsive-table tr{
+        margin-bottom:10px;
+        border:1px solid var(--line);
+        border-radius:14px;
+        overflow:hidden;
+      }
+      .responsive-table td{border-bottom:1px solid var(--line)}
+      .responsive-table td:last-child{border-bottom:0}
+      .responsive-table td:before{
+        content:attr(data-label);
+        display:block;
+        color:var(--muted);
+        font-size:11px;
+        font-weight:900;
+        text-transform:uppercase;
+        margin-bottom:5px;
+      }
+      .table-wrap{overflow:visible}
+    }
+
+    @media print{
+      .topbar,.archive,.panel,.backtop,.modal,.student,.task-actions,.result{display:none!important}
+      body{background:#fff;color:#111}
+      .card,.task{box-shadow:none}
+      .answer{display:block!important;color:#111;background:#fff}
+    }
+  </style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <small>История Узбекистана • тренажёр</small>
+      <h1>Тренировка по билетам</h1>
+    </div>
+    <div class="actions">
+      <button class="btn-gold" id="openMemo">Памятка</button>
+      <button class="btn-blue" id="randomTicket">Случайный билет</button>
+      <button class="btn-ghost" id="toggleKeys">Показать ключи</button>
+      <button class="btn-ghost" id="themeToggle">Светлая тема</button>
+      <button class="btn-ghost" onclick="window.print()">Печать</button>
+      <button class="btn-ghost" id="openReport">Отчёт</button>
+      <button class="btn-ghost" id="resetAll">Сброс</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="card hero-main">
+        <div class="eyebrow">Подготовка</div>
+        <p class="lead">
+          Выберите билет, напишите ответы и нажмите <strong>«Проверить»</strong>.
+          Ответы сохраняются автоматически.
+        </p>
+      </div>
+
+      <div class="card stats">
+        <div class="stat"><div class="num" id="statTotal">50</div><div class="label">заданий</div></div>
+        <div class="stat"><div class="num" id="statChecked">0</div><div class="label">проверено</div></div>
+        <div class="stat"><div class="num" id="statGood">0</div><div class="label">хороших ответов</div></div>
+        <div class="stat"><div class="num" id="statScore">0%</div><div class="label">средний результат</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="card panel-inner">
+      <div class="field">
+        <label for="searchInput">Поиск</label>
+        <input id="searchInput" type="search" placeholder="Спитамен, Авиценна, 1501, Коканд..." />
+      </div>
+
+      <div class="timer">
+        <div class="time" id="timerDisplay">180:00</div>
+        <div class="timer-actions">
+          <button class="btn-gold" id="timerStart">Старт</button>
+          <button class="btn-ghost" id="timerReset">Сброс</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="archive">
+    <div class="card archive-card">
+      <div class="archive-head">
+        <div>
+          <div class="eyebrow">Архив</div>
+          <h2>Билеты</h2>
+        </div>
+      </div>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </div>
+  </section>
+
+  <section class="tickets" id="ticketsMount"></section>
+
+  <div class="footer">Составитель — учитель истории Егор Евгеньевич. (P.S. могут встечаться ошибки в правильности ответа🤣)</div>
+</main>
+
+<button class="backtop" id="backTop">↑</button>
+
+<div class="modal" id="memoModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Памятка</h2>
+      <button class="modal-close" id="closeMemo">×</button>
+    </div>
+
+    <div class="modal-section">
+      <h3>Экзамен</h3>
+      <ul>
+        <li>5 заданий.</li>
+        <li>180 минут.</li>
+        <li>Максимум — 100 баллов.</li>
+      </ul>
+    </div>
+
+    <div class="modal-section">
+      <h3>Типы заданий</h3>
+      <ul>
+        <li><strong>O1</strong> — краткий письменный ответ.</li>
+        <li><strong>O2</strong> — соответствие.</li>
+        <li><strong>A</strong> — устное рассуждение.</li>
+      </ul>
+    </div>
+
+    <div class="modal-section">
+      <h3>Шкала</h3>
+      <ul>
+        <li>0–29% — «2»</li>
+        <li>30–65% — «3»</li>
+        <li>66–85% — «4»</li>
+        <li>86–100% — «5»</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="reportModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Отчёт по работе</h2>
+      <button class="modal-close" id="closeReport">×</button>
+    </div>
+
+    <div class="modal-section">
+      <div id="reportContent"></div>
+    </div>
+
+    <div class="modal-section">
+      <button class="btn-gold" id="downloadReport">Скачать отчёт</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const base1=[{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Памятник среднего палеолита в горах Байсуна',desc:'Назвать памятник, самую известную находку и её особенность.',question:`<ol><li>Напишите название памятника среднего палеолита, обнаруженного в горах Байсуна.</li><li>Охарактеризуйте самую известную находку, относящуюся к данному памятнику.</li><li>Укажите его отличительную особенность.</li></ol>`,answer:`<ul><li><strong>Памятник:</strong> пещера <strong>Тешик-Таш</strong>.</li><li><strong>Находка:</strong> останки <strong>неандертальского ребёнка</strong>.</li><li><strong>Особенность:</strong> древнее захоронение с признаками обряда; рядом были обнаружены <strong>рога горного козла</strong>.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Древнебактрийское царство',desc:'Нужно назвать столицу, зоны влияния и кратко описать войну с Ассирией.',question:`<ol><li>Укажите название столицы Древнебактрийского царства.</li><li>Назовите территории, находившиеся под его политическим и культурным влиянием.</li><li>Опишите причины, ход событий и результаты Бактрийско-ассирийской войны.</li></ol>`,answer:`<ul><li><strong>Столица:</strong> <strong>Бактра</strong> (Бактр, Зариаспа).</li><li><strong>Зоны влияния:</strong> Бактрия, Маргиана, Согд и соседние области юга Средней Азии.</li><li><strong>Война с Ассирией:</strong> ассирийцы стремились установить контроль над богатыми районами и путями торговли, в том числе над поставками лазурита; Бактрия оказала упорное сопротивление, что показало её военную силу и политическую значимость.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Древний Хорезм',desc:'Нужно назвать центр государства, объект рядом с дворцом и хозяйство населения.',question:`<ol><li>Определите название центра государства Древний Хорезм.</li><li>Определите, что находилось рядом с дворцом.</li><li>Предоставьте информацию о хозяйстве населения Древнего Хорезма.</li></ol>`,answer:`<ul><li><strong>Центр:</strong> <strong>Калалыгыр</strong> (в учебной традиции также встречается Кюзелигыр как один из древних центров).</li><li><strong>Рядом с дворцом:</strong> располагалась <strong>мощная крепость</strong>.</li><li><strong>Хозяйство:</strong> ирригационное земледелие, скотоводство, ремесло и торговля.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Зороастризм',desc:'Нужно назвать священную книгу, идею учения и объяснить погребальный обычай.',question:`<ol><li>Определите название священной книги зороастризма.</li><li>В чём заключался основной смысл жизни согласно зороастризму?</li><li>Почему тело умершего оставляли на возвышении, а затем помещали в оссуарии?</li></ol>`,answer:`<ul><li><strong>Священная книга:</strong> <strong>Авеста</strong>.</li><li><strong>Смысл жизни:</strong> борьба добра со злом, следование принципу <strong>«добрые мысли, добрые слова, добрые дела»</strong>.</li><li><strong>Причина обряда:</strong> землю, воду и огонь считали священными; мёртвое тело считалось нечистым, поэтому его не предавали напрямую земле или огню.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Борьба массагетов против Ахеменидов',desc:'Нужно назвать царя, царицу и описать исход сражения.',question:`<ol><li>Определите имя первого персидского царя, пытавшегося завоевать Среднюю Азию.</li><li>Определите имя царицы массагетов, боровшейся против этого правителя.</li><li>Опишите сражение и его исход.</li></ol>`,answer:`<ul><li><strong>Персидский царь:</strong> <strong>Кир II</strong>.</li><li><strong>Царица массагетов:</strong> <strong>Томирис</strong>.</li><li><strong>Исход:</strong> в тяжёлом сражении массагеты нанесли персам поражение, а Кир II погиб.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Подвиг Широка',desc:'Нужно назвать героя, объяснить его поступок и указать значение.',question:`<ol><li>Назовите пастуха из племени саков, который обманул войско Дария I.</li><li>Укажите причину, по которой он повёл войска Дария I в пустыню.</li><li>Напишите результат и значение борьбы героя саков против Дария I.</li></ol>`,answer:`<ul><li><strong>Герой:</strong> <strong>Широк</strong>.</li><li><strong>Причина поступка:</strong> он хотел спасти родную землю и сорвать поход захватчиков.</li><li><strong>Результат и значение:</strong> враг был измотан в пустыне, поход персов осложнился; подвиг Широка стал символом мужества и патриотизма.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Спитамен против Александра Македонского',desc:'Нужно назвать героя, место разгрома отряда и итог восстания.',question:`<ol><li>Определите имя согдийского героя, который вёл борьбу против Александра Македонского.</li><li>Укажите, как и где он уничтожил отряд численностью около трёх тысяч воинов.</li><li>Напишите результат восстания в Согдиане.</li></ol>`,answer:`<ul><li><strong>Герой:</strong> <strong>Спитамен</strong>.</li><li><strong>Разгром отряда:</strong> он заманил македонский отряд в ловушку и уничтожил его в районе <strong>Политимета (Зеравшана)</strong>.</li><li><strong>Итог:</strong> восстание нанесло Александру большие потери, но после гибели Спитамена было подавлено.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Захват Мараканды',desc:'Нужно назвать правителя, цель похода и способ установления связей с местной знатью.',question:`<ol><li>Назовите правителя, который в 329 году до н. э. захватил Мараканду.</li><li>Определите его цель при подчинении племён, проживавших за Оксом.</li><li>Укажите, как он установил отношения с местной знатью.</li></ol>`,answer:`<ul><li><strong>Правитель:</strong> <strong>Александр Македонский</strong>.</li><li><strong>Цель:</strong> закрепить власть в Средней Азии и обезопасить северо-восточные рубежи.</li><li><strong>Отношения с местной знатью:</strong> через союзы, назначения на должности и династические браки, в том числе через брак с Роксаной.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Греко-Бактрийское царство',desc:'Нужно назвать основателя, влияние Парфии и причину ослабления.',question:`<ol><li>Назовите правителя, который положил начало истории Греко-Бактрийского царства.</li><li>Как приход к власти Митридата I в Парфии повлиял на Греко-Бактрийское царство?</li><li>Укажите причину ослабления царства.</li></ol>`,answer:`<ul><li><strong>Основатель:</strong> <strong>Диодот I</strong>.</li><li><strong>Влияние Митридата I:</strong> Парфия усилилась и отняла часть западных владений, ослабив Бактрию.</li><li><strong>Причины ослабления:</strong> междоусобицы, внешние нападения кочевников и территориальные потери.</li></ul>`},{base:'База №1',area:'История Древнего мира',type:'Знание',points:'18 баллов',title:'Великий шёлковый путь',desc:'Нужно назвать главный товар Ферганы, цель миссии Чжан Цзяня и значение пути.',question:`<ol><li>Назовите товар, поставляемый из Ферганы в Китай по Великому шёлковому пути.</li><li>Укажите причину прибытия китайского посла Чжан Цзяня в Ферганскую долину.</li><li>Опишите значение Великого шёлкового пути.</li></ol>`,answer:`<ul><li><strong>Товар:</strong> знаменитые <strong>ферганские кони</strong> («небесные кони»).</li><li><strong>Цель прибытия Чжан Цзяня:</strong> установить связи, найти союзников и получить сведения о странах Запада и о лучших конях.</li><li><strong>Значение пути:</strong> развитие торговли, дипломатии, культурного обмена и связи Востока с Западом.</li></ul>`}];
+
+const base2=[{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Авиценна',desc:'Определить учёного и его самый известный труд.',question:`<p>На Востоке он был известен как «Шейх ур-Раис», а на Западе — как Авиценна. Определите имя учёного и название его самого известного труда.</p>`,answer:`<ul><li><strong>Учёный:</strong> <strong>Абу Али ибн Сино</strong>.</li><li><strong>Труд:</strong> <strong>«Канон врачебной науки»</strong>.</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Абу Райхан Беруни',desc:'Определить учёного и труд, созданный по итогам поездки в Индию.',question:`<p>Он утверждал, что Земля имеет шарообразную форму, составил таблицу координат 1029 звёзд и карту мира. Определите имя учёного и название его труда, созданного во время путешествия в Индию.</p>`,answer:`<ul><li><strong>Учёный:</strong> <strong>Абу Райхан Беруни</strong>.</li><li><strong>Труд:</strong> <strong>«Индия»</strong> (известен и как «Книга об Индии»).</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'«Второй учитель»',desc:'Определить учёного и его труд об обществе.',question:`<p>Он был известен как «Аль-Муаллим ас-Сани» — «Второй учитель». Определите имя учёного и название его труда, в котором последовательно освещаются истоки, цели и задачи общества.</p>`,answer:`<ul><li><strong>Учёный:</strong> <strong>Абу Наср аль-Фараби</strong>.</li><li><strong>Труд:</strong> <strong>«Трактат о взглядах жителей добродетельного города»</strong>.</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Маргинани',desc:'Определить учёного и его знаменитый труд по исламскому праву.',question:`<p>Он считался одним из ведущих учёных в области исламского права. Определите имя учёного и его знаменитый труд, охватывающий все области исламского права.</p>`,answer:`<ul><li><strong>Учёный:</strong> <strong>Бурхануддин Маргинани</strong>.</li><li><strong>Труд:</strong> <strong>«Аль-Хидая»</strong>.</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Замахшари',desc:'Определить учёного и краткое название труда по толкованию Корана.',question:`<p>Учёный был известен высокими званиями, среди его трудов были работы по фикху, хадисам и основе религии. Определите имя учёного и краткое название его труда, посвящённого толкованию Корана.</p>`,answer:`<ul><li><strong>Учёный:</strong> <strong>Махмуд аз-Замахшари</strong>.</li><li><strong>Труд:</strong> <strong>«Аль-Кашшаф»</strong>.</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Султан науки хадисов',desc:'Определить учёного и его главный сборник.',question:`<p>Великий учёный, знавший наизусть около шестисот тысяч хадисов, был назван «султаном науки хадисов». Определите имя учёного и название его самого известного труда.</p>`,answer:`<ul><li><strong>Учёный:</strong> <strong>Имам аль-Бухари</strong>.</li><li><strong>Труд:</strong> <strong>«Ал-Джами ас-Сахих»</strong> (Сахих аль-Бухари).</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Основатель Газневидов',desc:'Определить правителя и почётный титул.',question:`<p>Он происходил из Барсхана, попал в рабство, а затем возвысился при Алп Тегине и правил Газной. Определите имя правителя и почётное звание, которое он получил в награду за помощь Саманидам.</p>`,answer:`<ul><li><strong>Правитель:</strong> <strong>Сабук-Тегин</strong>.</li><li><strong>Почётный титул:</strong> <strong>«защитник веры и державы»</strong>.</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Махмуд Газневи',desc:'Определить правителя и титул, пожалованный багдадским халифом.',question:`<p>Весной 1017 года он выступил в поход на Хорезм и взял в Газну многих учёных, среди них был Беруни. Укажите правителя и почётный титул, пожалованный ему багдадским халифом.</p>`,answer:`<ul><li><strong>Правитель:</strong> <strong>Махмуд Газневи</strong>.</li><li><strong>Титул:</strong> <strong>Йамин ад-давла ва Амин ал-милла</strong>.</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Основатель государства Тахиридов',desc:'Определить полководца и его прозвище.',question:`<p>Он помог халифу аль-Мамуну взойти на престол, а затем был назначен наместником Хорасана и Мавераннахра. Определите имя полководца и его почётное прозвище.</p>`,answer:`<ul><li><strong>Полководец:</strong> <strong>Тахир ибн Хусайн</strong>.</li><li><strong>Прозвище:</strong> <strong>Зу-ль-Яминайн</strong> («обладатель двух правых рук»).</li></ul>`},{base:'База №2',area:'История Узбекистана IV–XIII вв.',type:'Знание',points:'18 баллов',title:'Туркан-хатун',desc:'Определить историческую личность и её прозвище.',question:`<p>Она была дочерью хана Джанкиши из рода канглы, её личной столицей считался Гургандж, а её приказы выполнялись сыном безоговорочно. Определите имя и прозвище этой личности.</p>`,answer:`<ul><li><strong>Имя:</strong> <strong>Туркан-хатун</strong>.</li><li><strong>Прозвище:</strong> <strong>«Властительница мира»</strong>.</li></ul>`}];
+
+const base3=[{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: государства и сведения о политической жизни',desc:'Соотнести три государства с правильными характеристиками.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Государства</th><th>Сведения</th></tr></thead><tbody><tr><td data-label="Государства">1. Государство Хорезмшахов<br>2. Чагатайский улус<br>3. Государство Амира Темура</td><td data-label="Сведения">a) Огромная империя, конец правлению Караханидов в Мавераннахре<br>b) Истинным основателем стал Алгу-хан<br>c) 11 лет непрерывной борьбы против монголов<br>d) Формальные ханы-марионетки из Чингизидов</td></tr></tbody></table></div>`,answer:`<div class="chips"><span class="chip">1 → a</span><span class="chip">2 → b</span><span class="chip">3 → d</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: сражения и их исход',desc:'Нужно правильно соотнести три сражения и три результата.',question:`<ul><li>1. Битва при Иргизе</li><li>2. Битва под Басрой</li><li>3. Битва под Исфаханом</li></ul><p>a) Разгромил монгольское войско Тайнол-нойона<br>b) Разгромил 20-тысячное войско багдадского халифа<br>c) Объединённые силы Коньи, Джазиры, Дамаска и Египта нанесли поражение Джалалиддину<br>d) Хорезмшаха спас мощный удар, нанесённый врагу войском Джалалиддина</p>`,answer:`<div class="chips"><span class="chip">1 → d</span><span class="chip">2 → b</span><span class="chip">3 → a</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: города и оборона против монголов',desc:'Нужно соотнести города с фактами об их обороне.',question:`<ul><li>1. Оборона Отрара</li><li>2. Оборона Бухары</li><li>3. Оборона Самарканда</li></ul><p>a) Делегация старейшин во главе с казием Бадриддином<br>b) 40 тысяч воинов под командованием Тогайхана<br>c) Гаирхан держал город пять месяцев и сражался до конца<br>d) Город на берегу Сырдарьи с естественной защитой</p>`,answer:`<div class="chips"><span class="chip">1 → c</span><span class="chip">2 → a</span><span class="chip">3 → b</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: подвиги исторических лиц',desc:'Нужно соотнести героя и описание его подвига.',question:`<ul><li>1. Подвиг Темура Малика</li><li>2. Подвиг Наджмиддина Кубро</li><li>3. Подвиг Кукхона</li></ul><p>a) 12 лодок, покрытых войлоком и глиной<br>b) Разгромил монголов у крепости Валиён<br>c) В 76 лет сражался и пал в бою<br>d) В обороне Бухары поразил нескольких врагов</p>`,answer:`<div class="chips"><span class="chip">1 → a</span><span class="chip">2 → c</span><span class="chip">3 → d</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: исторические источники и содержание',desc:'Нужно соотнести источник и приведённый в нём сюжет.',question:`<ul><li>1. «Шаджарайи тюрк» Абулгази Бахадирхана</li><li>2. «История мирозавоевателя» Алауддина Джувейни</li><li>3. «Жизнеописание султана Джалал ад-Дина Манкбурны» ан-Насави</li></ul><p>a) Монголы собирались на ежегодный «той»<br>b) Описание внешности и облика Джалалиддина<br>c) Подвиг Кукхана в обороне Бухары<br>d) Описание Отрарского инцидента и ареста торговцев</p>`,answer:`<div class="chips"><span class="chip">1 → a</span><span class="chip">2 → d</span><span class="chip">3 → b</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: послы и факты их деятельности',desc:'Нужно соотнести имя посла и описание миссии.',question:`<ul><li>1. Бахауддин Рази</li><li>2. Алафа Тавачи</li><li>3. Ходжи Сайфиддин</li></ul><p>a) Посольство Амира Темура в Гургандж для мирного присоединения Хорезма<br>b) Посол Чингисхана к Султану Мухаммеду с требованием выдать Иналчика<br>c) Сбор сведений об истории Чингисхана и завоеваниях монголов<br>d) Посол Амира Темура к правителю Герата Малику Гиясиддину Пир Али</p>`,answer:`<div class="chips"><span class="chip">1 → c</span><span class="chip">2 → a</span><span class="chip">3 → d</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: термины Чагатайского улуса',desc:'Нужно соотнести термины и их значения.',question:`<ul><li>1. Шулен</li><li>2. Ям</li><li>3. Бакши</li></ul><p>a) Промежуточные станции для смены лошадей<br>b) Натуральный налог с кочевников<br>c) Каллиграфы, писавшие указы и «Зафарнаме»<br>d) Специальный указ правителя о сборе войска</p>`,answer:`<div class="chips"><span class="chip">1 → b</span><span class="chip">2 → a</span><span class="chip">3 → c</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: должности у Амира Темура',desc:'Нужно соотнести должность и её функцию.',question:`<ul><li>1. Муфтий</li><li>2. Арзбеги</li><li>3. Аркбеги</li></ul><p>a) Давал заключения по гражданским и уголовным делам<br>b) Обеспечивал правосудие по всей империи<br>c) Организовывал официальные церемонии<br>d) Контролировал состояние войск и населения, разбирал жалобы</p>`,answer:`<div class="chips"><span class="chip">1 → a</span><span class="chip">2 → d</span><span class="chip">3 → c</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: денежные реформы',desc:'Нужно соотнести реформу и её характеристику.',question:`<ul><li>1. Денежная реформа Масудбека</li><li>2. Денежная реформа Кебек-хана</li><li>3. Денежная реформа Мирзо Улугбека</li></ul><p>a) «Фулуси адлия» — справедливая монета<br>b) В 16 городах чеканились одинаковые серебряные монеты<br>c) Вместо одной серебряной монеты стали чеканить мелкие дирхемы и крупные динары<br>d) В обращение были введены бумажные деньги</p>`,answer:`<div class="chips"><span class="chip">1 → b</span><span class="chip">2 → c</span><span class="chip">3 → a</span></div>`},{base:'База №3',area:'История Узбекистана XIII–XV вв.',type:'Применение',points:'21 балл',title:'Соответствия: сады Амира Темура',desc:'Нужно соотнести название сада и информацию о нём.',question:`<ul><li>1. Боги Бехишт</li><li>2. Боги Майдон</li><li>3. Боги Давлатабад</li></ul><p>a) В 13 км к югу от Самарканда; отдых после победоносных походов<br>b) У подножия Чопан-Аты к северу от Самарканда; позже благоустроен Улугбеком<br>c) На западе Самарканда; посвящён любимой жене Хайруннисо; «Райский сад»<br>d) В 5 км к востоку от Самарканда, справа от дороги в Пенджикент</p>`,answer:`<div class="chips"><span class="chip">1 → c</span><span class="chip">2 → b</span><span class="chip">3 → a</span></div>`}];
+
+const base4=[{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №1',desc:'Заполнить личность, год и событие.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1501 год</td><td data-label="Личность">1. __________</td><td data-label="Событие">Одержал победу в сражении с Захириддином Мухаммадом Бабуром</td></tr><tr><td data-label="Год">2. __________</td><td data-label="Личность">Шейх Умар</td><td data-label="Событие">Возглавил народное движение против Сефевидов, начавшееся в Хорезме</td></tr><tr><td data-label="Год">1709 год</td><td data-label="Личность">Шахрухбий</td><td data-label="Событие">3. ____________________________</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>Мухаммад Шайбани-хан</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>1511 год</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>Основал независимое государство в Фергане и положил начало Кокандскому ханству.</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №2',desc:'Нужно восстановить событие, личность и год.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1510 год</td><td data-label="Личность">Шейбанихан</td><td data-label="Событие">1. ____________________________</td></tr><tr><td data-label="Год">1733 год</td><td data-label="Личность">2. __________</td><td data-label="Событие">Ему удалось захватить Самарканд, Джизак и Каттакурган</td></tr><tr><td data-label="Год">3. __________</td><td data-label="Личность">Мухаммад Амин</td><td data-label="Событие">В результате захвата власти в Хорезме началось правление династии Кунгратов</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>Погиб в войне с шахом Исмаилом I при Мерве.</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>Абдурахим-бий</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>1763 год</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №3',desc:'Нужно восстановить правителя, год и событие.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1533 год</td><td data-label="Личность">1. __________</td><td data-label="Событие">Он захватил власть и положил конец внутренним разногласиям.</td></tr><tr><td data-label="Год">2. __________</td><td data-label="Личность">Араб Мухаммад-хан</td><td data-label="Событие">Его сыновья Хабаш и Эльбарс султаны начали против него войну.</td></tr><tr><td data-label="Год">1758 год</td><td data-label="Личность">Эрдонахан</td><td data-label="Событие">3. ____________________________</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>Убайдулла-хан</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>1616 год</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>Присоединил Ура-Тюбе к Кокандскому ханству.</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №4',desc:'Нужно восстановить год, личность и событие.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1. __________</td><td data-label="Личность">Убайдулла-хан</td><td data-label="Событие">После переноса столицы из Самарканда в Бухару государство стало именоваться Бухарским ханством.</td></tr><tr><td data-label="Год">1831 год</td><td data-label="Личность">2. __________</td><td data-label="Событие">В Кокандском ханстве был введён титул беклар-беги.</td></tr><tr><td data-label="Год">1912 год</td><td data-label="Личность">Юсуфбек Баяни</td><td data-label="Событие">3. ____________________________</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>1533 год</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>Мухаммад Алихан (Мадали-хан)</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>По поручению Асфандияр-хана написал исторический труд «История Хорезма».</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №5',desc:'Нужно восстановить событие, личность и год.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1509 год</td><td data-label="Личность">Шайбани-хан</td><td data-label="Событие">1. ____________________________</td></tr><tr><td data-label="Год">1821 год</td><td data-label="Личность">2. __________</td><td data-label="Событие">По приказу Умар-хана составил сборник «Мажмуа-и шоирон».</td></tr><tr><td data-label="Год">3. __________</td><td data-label="Личность">Мухаммад Аминхан</td><td data-label="Событие">Строительство Калта-Минора было остановлено из-за его гибели в сражении под Сераксом.</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>После похода против казахских султанов занял Сыгнак, Яссы и Савран.</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>Фазли Намангани</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>1855 год</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №6',desc:'Нужно восстановить год, событие и личность.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1. __________</td><td data-label="Личность">Мухаммад Шейбани-хан</td><td data-label="Событие">Захватив Ургенч, он положил конец правлению Темуридов в Хорезме.</td></tr><tr><td data-label="Год">1640 год</td><td data-label="Личность">Имамкули-хан</td><td data-label="Событие">2. ____________________________</td></tr><tr><td data-label="Год">1831 год</td><td data-label="Личность">3. __________</td><td data-label="Событие">По соглашению с Пекином международная торговля в Кашгаре перешла под контроль Коканда.</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>1505 год</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>В его правление укрепились порядок и стабильность, развивались строительство и хозяйственная жизнь государства.</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>Мухаммад Алихан (Мадали-хан)</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №7',desc:'Нужно восстановить личность, событие и год.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1593 год</td><td data-label="Личность">1. __________</td><td data-label="Событие">Ему удалось подчинить себе весь Хорезм.</td></tr><tr><td data-label="Год">1708 год</td><td data-label="Личность">Убайдулла-хан II</td><td data-label="Событие">2. ____________________________</td></tr><tr><td data-label="Год">3. __________</td><td data-label="Личность">Мусульманкул</td><td data-label="Событие">Был отправлен для подавления восстания в Оше.</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>Абдулла-хан II</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>Провёл денежную реформу, вызвавшую сильное недовольство населения.</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>1845 год</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №8',desc:'Нужно восстановить событие, год и личность.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1731 год</td><td data-label="Личность">М. Тевкелев</td><td data-label="Событие">1. ____________________________</td></tr><tr><td data-label="Год">2. __________</td><td data-label="Личность">Мухаммад Рахим-бий</td><td data-label="Событие">Ему удалось полностью захватить власть в Бухаре.</td></tr><tr><td data-label="Год">1819 год</td><td data-label="Личность">3. __________</td><td data-label="Событие">По его указу канал Янгиарык был дополнительно удлинён на 120 вёрст.</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>Был направлен как российский посол к Абулхаир-хану для оформления союза и подданства России.</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>1756 год</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>Мухаммад Рахим-хан I</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №9',desc:'Нужно восстановить личность, год и событие.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1428 год</td><td data-label="Личность">1. __________</td><td data-label="Событие">Он захватил город Тура на западе Сибири и сделал его столицей государства.</td></tr><tr><td data-label="Год">2. __________</td><td data-label="Личность">Ануша-хан</td><td data-label="Событие">Проявив героизм в сражении против бухарского хана Абдулазиза, решил исход битвы в пользу хивинцев.</td></tr><tr><td data-label="Год">1852 год</td><td data-label="Личность">Мусульманкул</td><td data-label="Событие">3. ____________________________</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>Абулхайр-хан</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>1685 год</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>Потерпел поражение, был схвачен и казнён; началась расправа над кипчаками.</strong></td></tr></tbody></table></div>`},{base:'База №4',area:'История Узбекистана XVI–XIX вв.',type:'Применение',points:'21 балл',title:'Скрытые ответы №10',desc:'Нужно восстановить личность, событие и год.',question:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>Год</th><th>Личность</th><th>Событие</th></tr></thead><tbody><tr><td data-label="Год">1686 год</td><td data-label="Личность">1. __________</td><td data-label="Событие">Потерпев поражение в битве с Субханкули-ханом, был вынужден отступить.</td></tr><tr><td data-label="Год">1837 год</td><td data-label="Личность">Эмир Насрулла</td><td data-label="Событие">2. ____________________________</td></tr><tr><td data-label="Год">3. __________</td><td data-label="Личность">Перовский</td><td data-label="Событие">Ак-Мечеть была взята, её хоким Торакул и защитники погибли.</td></tr></tbody></table></div>`,answer:`<div class="table-wrap"><table class="key-table responsive-table"><thead><tr><th>№</th><th>Ответ</th></tr></thead><tbody><tr><td data-label="№">1</td><td data-label="Ответ"><strong>Ануша-хан</strong></td></tr><tr><td data-label="№">2</td><td data-label="Ответ"><strong>Провёл военную реформу и начал формировать регулярную армию и артиллерию.</strong></td></tr><tr><td data-label="№">3</td><td data-label="Ответ"><strong>1853 год</strong></td></tr></tbody></table></div>`}];
+
+const base5=[{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Почему Темуриды не смогли объединиться против Шейбани-хана?',desc:'Краткий опорный ответ для устного задания.',question:`<ul><li>Укажите причины, по которым Темуриды не смогли объединиться.</li><li>Определите последствия отсутствия союза.</li><li>Предложите альтернативные решения.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Причины:</strong> междоусобицы, борьба за власть, отсутствие единого командования, слабость центра.</li><li><strong>Последствия:</strong> потеря Самарканда, Бухары и Герата; укрепление Шейбанидов; уход Бабура из Мавераннахра.</li><li><strong>Альтернатива:</strong> единый военный союз, общая оборона ключевых городов, временный отказ от внутренних конфликтов.</li><li><strong>Даты и точки на карте:</strong> 1500, 1501, 1507; Самарканд, Бухара, Герат, Фергана, Кабул.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Объединение страны при Абдулла-хане II',desc:'Нужно показать влияние объединения на политику, экономику и общество.',question:`<ul><li>Расскажите о политических процессах в период правления Абдулла-хана II.</li><li>Объясните вклад правителя в экономическое развитие.</li><li>Покажите роль центральной власти в общественной жизни.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Политика:</strong> усиление центральной власти, борьба с раздробленностью, объединение земель.</li><li><strong>Экономика:</strong> оживление торговли, ремесла, ирригации, стабилизация внутренних связей.</li><li><strong>Общество:</strong> рост порядка, усиление управляемости страны, укрепление безопасности путей.</li><li><strong>Даты:</strong> 1557, 1583, 1598; на карте показать Бухару, Самарканд, Балх, Ташкент, Хорезм.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Культура Бухары, Хивы и Коканда: сходства и различия',desc:'Нужно сравнить культурное развитие трёх государств.',question:`<ul><li>Укажите сходства и различия в культуре трёх государств.</li><li>Объясните причины культурного превосходства или отставания.</li><li>Предложите варианты культурного развития.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Сходства:</strong> исламская культура, медресе, литература, каллиграфия, архитектура, ремёсла.</li><li><strong>Различия:</strong> Бухара — сильная религиозно-учёная традиция; Хива — собственная историческая школа и архитектурный стиль; Коканд — подъём поэзии и придворной культуры.</li><li><strong>Причины:</strong> политическая стабильность, торговые пути, покровительство правителей, уровень хозяйственного развития.</li><li><strong>Даты и карта:</strong> XVIII–XIX вв.; показать границы трёх государств и их столицы.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Кризисы в Кокандском ханстве во второй четверти XIX века',desc:'Нужно раскрыть причины и последствия политических и социальных кризисов.',question:`<ul><li>Назовите причины политических и социальных кризисов.</li><li>Опишите последствия ослабления центральной власти.</li><li>Предложите альтернативные решения.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Причины:</strong> борьба знати и родоплеменных групп, тяжёлые налоги, слабость ханов, внешнее давление Бухары.</li><li><strong>Последствия:</strong> перевороты, восстания, рост влияния регентов и военной верхушки, ослабление государства.</li><li><strong>Альтернатива:</strong> налоговые послабления, усиление центральной администрации, уменьшение междоусобиц.</li><li><strong>Даты:</strong> 1842, 1845, 1852; на карте — Коканд, Ташкент, Ош, Ходжент.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Реформы государственного управления в Хивинском ханстве',desc:'Нужно показать причины, сущность и значение реформ.',question:`<ul><li>Укажите причины проведения реформ.</li><li>Изложите суть и значение реформ, проведённых правителями.</li><li>Предложите альтернативные решения.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Причины:</strong> необходимость централизации, укрепления власти и восстановления хозяйства.</li><li><strong>Суть реформ:</strong> упорядочение управления, налогов и таможни, усиление контроля над землями, развитие ирригации.</li><li><strong>Значение:</strong> укрепление государственности, рост хозяйственной устойчивости, повышение управляемости.</li><li><strong>Даты:</strong> начало XIX века; на карте — Хива, Куня-Ургенч, Мерв и ирригационные районы.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Военные экспедиции Российской империи против Хивинского ханства',desc:'Нужно раскрыть причины и результаты походов.',question:`<ul><li>Укажите причины организации экспедиций.</li><li>Изложите результаты походов Бековича-Черкасского и Перовского.</li><li>Предложите альтернативные решения.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Причины:</strong> интерес России к торговым путям, усиление влияния в регионе, стратегические расчёты.</li><li><strong>Результаты:</strong> экспедиция Бековича-Черкасского закончилась разгромом; поход Перовского также не достиг цели из-за тяжёлых условий и потерь.</li><li><strong>Альтернатива:</strong> дипломатия, торговые договоры, поэтапное урегулирование споров без военного вторжения.</li><li><strong>Даты:</strong> 1717, 1839–1840; на карте — Оренбург, Устюрт, Хива, Арал.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Кризисы в Бухарском ханстве при Аштарханидах',desc:'Нужно объяснить причины и последствия политических и социально-экономических кризисов.',question:`<ul><li>Назовите причины кризисов.</li><li>Укажите последствия ослабления центральной власти.</li><li>Предложите альтернативные решения.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Причины:</strong> междоусобная борьба, давление родоплеменной знати, экономический упадок, тяжёлые налоги.</li><li><strong>Последствия:</strong> раздробленность, ослабление власти хана, рост автономии областей, снижение безопасности и торговли.</li><li><strong>Альтернатива:</strong> твёрдая центральная политика, реформа налогов, усиление хозяйства и армии.</li><li><strong>Даты:</strong> XVII–XVIII вв.; на карте — Бухара, Самарканд, Балх, Хорезм.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Поход Надир-шаха против Бухары и Хивы',desc:'Нужно показать, почему оба государства потерпели поражение.',question:`<ul><li>Укажите причины поражения государств в войне с иранскими войсками.</li><li>Опишите роль политической ситуации в их поражении.</li><li>Предложите альтернативные решения.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Причины поражения:</strong> раздробленность, слабая координация сил, внутренние конфликты, отсутствие единого союза.</li><li><strong>Политическая роль:</strong> нестабильность в обоих государствах облегчила продвижение Надир-шаха.</li><li><strong>Альтернатива:</strong> совместная оборона, единый фронт, укрепление армии и дипломатические шаги заранее.</li><li><strong>Даты:</strong> 1740-е годы; на карте — Бухара, Хива, Мерв, Хорасан.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Почему Бухара, Хива и Коканд отставали от мирового развития?',desc:'Нужно объяснить влияние системы управления и отсутствия единого рынка.',question:`<ul><li>Определите влияние системы управления и политических конфликтов.</li><li>Объясните, как отсутствие единого внутреннего рынка мешало развитию.</li><li>Предложите альтернативные решения.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Причины отставания:</strong> феодальная раздробленность, частые войны, слабая централизация, устаревшие формы управления.</li><li><strong>Роль рынка:</strong> отсутствие единого внутреннего рынка тормозило торговлю, специализацию и экономический рост.</li><li><strong>Альтернатива:</strong> реформы управления, развитие ремесла и торговли, снижение внутренних барьеров, модернизация армии и хозяйства.</li><li><strong>Карта и даты:</strong> XVIII–XIX вв.; указать границы Бухары, Хивы и Коканда.</li></ul>`},{base:'База №5',area:'История Узбекистана XVI–XIX вв. (устно)',type:'Рассуждение',points:'22 балла',title:'Почему Бухара, Хива и Коканд не смогли объединиться?',desc:'Нужно раскрыть причины отсутствия союза и его последствия.',question:`<ul><li>Укажите причины, по которым государства не смогли объединиться.</li><li>Опишите последствия отсутствия взаимного союза.</li><li>Предложите альтернативные решения.</li><li>Используйте карту и даты.</li></ul>`,answer:`<ul><li><strong>Причины:</strong> династические интересы, соперничество правителей, споры из-за границ и торговых путей, отсутствие доверия.</li><li><strong>Последствия:</strong> ослабление обороны региона, облегчение внешнего давления и завоеваний, прежде всего со стороны России.</li><li><strong>Альтернатива:</strong> военный союз, единая дипломатическая линия, торговое соглашение и взаимная помощь.</li><li><strong>Даты:</strong> середина и вторая половина XIX века; на карте — Бухара, Хива, Коканд, Ташкент, Сырдарья, Амударья.</li></ul>`}];
+
+const allBases=[base1,base2,base3,base4,base5];
+const LS='uz-history-trainer-v1:';
+const mount=document.getElementById('ticketsMount');
+const archiveGrid=document.getElementById('archiveGrid');
+const taskMap=new Map();
+
+function norm(t){
+  return String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"'.,:;!?()[\]{}<>—–-]/g,' ').replace(/\s+/g,' ').trim();
+}
+
+function strip(html){
+  const d=document.createElement('div');
+  d.innerHTML=html||'';
+  return d.textContent||'';
+}
+
+function strongWords(html){
+  const d=document.createElement('div');
+  d.innerHTML=html||'';
+  return [...d.querySelectorAll('strong')]
+    .map(x=>x.textContent.trim())
+    .filter(x=>x.length>2 && !x.endsWith(':'));
+}
+
+function pairs(html){
+  const text=strip(html);
+  const arr=[];
+  let m;
+  const r=/(\d+)\s*→\s*([a-zа-я])/gi;
+  while((m=r.exec(text))) arr.push(m[1]+m[2].toLowerCase());
+  return arr;
+}
+
+function expected(item){
+  const p=pairs(item.answer);
+  if(p.length) return {mode:'pairs',list:p};
+
+  const text=strip(item.answer);
+  const years=text.match(/\b\d{3,4}(?:–\d{2,4})?\b/g)||[];
+  const words=norm(text).split(' ').filter(w=>
+    w.length>5 &&
+    ![
+      'который','которая','согласно','причины','последствия','альтернатива',
+      'государство','государства','правление','правитель','история','событие',
+      'личность','ответ','данного','данной','которые'
+    ].includes(w)
+  );
+
+  return {mode:'words',list:[...new Set([...strongWords(item.answer),...years,...words])].slice(0,18)};
+}
+
+function scoreAnswer(text,item){
+  const e=expected(item);
+  const user=norm(text).replace(/\s+/g,'');
+  let hit=0,miss=[];
+
+  e.list.forEach(x=>{
+    const nx=norm(x).replace(/\s+/g,'');
+    let ok=false;
+
+    if(e.mode==='pairs'){
+      ok=user.includes(nx);
+    }else{
+      ok=user.includes(nx) || norm(text).includes(norm(x));
+    }
+
+    if(ok) hit++;
+    else miss.push(x);
+  });
+
+  const score=e.list.length?Math.round(hit/e.list.length*100):0;
+
+  let reason='';
+  if(score>=86){
+    reason='Ответ содержит почти все ключевые элементы.';
+  }else if(score>=66){
+    reason='Ответ в целом верный, но не хватает части дат, имён или точных формулировок.';
+  }else if(score>=30){
+    reason='Есть отдельные правильные элементы, но ответ неполный. Нужно добавить главные факты.';
+  }else{
+    reason='Ответ не совпал с ключевыми словами. Проверь имя, дату, событие и итог.';
+  }
+
+  if(e.mode==='pairs' && score<100){
+    reason='В задании на соответствие есть ошибки. Проверь пары в формате 1a, 2b, 3d.';
+  }
+
+  return {score,miss:miss.slice(0,6),reason};
+}
+
+function grade(s){
+  if(s>=86)return'Отлично';
+  if(s>=66)return'Хорошо';
+  if(s>=30)return'Нужно доработать';
+  return'Слабо';
+}
+
+function cls(s){
+  if(s>=66)return'ok';
+  if(s>=30)return'mid';
+  return'bad';
+}
+
+function key(ticket,i){return`t${ticket}-q${i}`}
+
+function taskCard(item,ticket,i){
+  const k=key(ticket,i);
+  taskMap.set(k,item);
+  return `
+  <article class="task" data-task="${k}">
+    <div class="task-head">
+      <div class="badges">
+        <span class="badge">${item.base}</span>
+        <span class="badge">${item.area}</span>
+        <span class="badge">${item.type}</span>
+      </div>
+      <span class="points">${item.points}</span>
+    </div>
+    <h3>${i}. ${item.title}</h3>
+    <p class="desc">${item.desc}</p>
+    <div class="question-box">${item.question}</div>
+    <div class="student">
+      <label>Ваш ответ</label>
+      <textarea data-answer="${k}" placeholder="Введите ответ..."></textarea>
+      <div class="task-actions">
+        <button class="btn-gold" data-check="${k}">Проверить</button>
+        <button class="btn-blue" data-keybtn="${k}">Ключ</button>
+        <button class="btn-ghost" data-clear="${k}">Очистить</button>
+      </div>
+      <div class="result" id="result-${k}"></div>
+    </div>
+    <div class="answer" id="key-${k}">
+      <h4>Ключ</h4>
+      ${item.answer}
+    </div>
+  </article>`;
+}
+
+function ticketSection(n){
+  const items=allBases.map(b=>b[n-1]);
+  return `
+  <section class="card ticket" id="ticket-${n}" data-ticket="${n}">
+    <div class="ticket-top">
+      <div>
+        <div class="eyebrow">Билет</div>
+        <h2>Билет №${n}</h2>
+        <p>5 заданий</p>
+      </div>
+      <div class="ticket-badge">100 баллов</div>
+    </div>
+    <div class="task-grid">${items.map((it,i)=>taskCard(it,n,i+1)).join('')}</div>
+  </section>`;
+}
+
+function render(){
+  archiveGrid.innerHTML=Array.from({length:10},(_,i)=>`
+    <a class="archive-link" href="#ticket-${i+1}" id="nav-ticket-${i+1}">
+      <span class="num">${i+1}</span>
+      <span class="meta">Билет №${i+1}</span>
+    </a>
+  `).join('');
+
+  mount.innerHTML=Array.from({length:10},(_,i)=>ticketSection(i+1)).join('');
+
+  document.querySelectorAll('[data-answer]').forEach(t=>{
+    t.value=localStorage.getItem(LS+'a:'+t.dataset.answer)||'';
+  });
+
+  restoreResults();
+  observe();
+  updateStats();
+}
+
+function showResult(k,data){
+  const r=document.getElementById('result-'+k);
+  r.className='result show '+cls(data.score);
+  r.innerHTML=`
+    <strong>${data.score}%</strong> — ${grade(data.score)}
+    <br>Пояснение: ${data.reason || 'Проверь ключевые слова и полноту ответа.'}
+    ${data.miss && data.miss.length?'<br>Не хватает: '+data.miss.join(', '):''}
+  `;
+}
+
+function saveResult(k,data){
+  localStorage.setItem(LS+'r:'+k,JSON.stringify(data));
+}
+
+function getResult(k){
+  try{return JSON.parse(localStorage.getItem(LS+'r:'+k)||'null')}catch{return null}
+}
+
+function restoreResults(){
+  taskMap.forEach((_,k)=>{
+    const r=getResult(k);
+    if(r)showResult(k,r);
+  });
+}
+
+function updateStats(){
+  let checked=0,good=0,sum=0;
+
+  taskMap.forEach((_,k)=>{
+    const r=getResult(k);
+    if(r){
+      checked++;
+      sum+=r.score;
+      if(r.score>=66)good++;
+    }
+  });
+
+  document.getElementById('statTotal').textContent=taskMap.size;
+  document.getElementById('statChecked').textContent=checked;
+  document.getElementById('statGood').textContent=good;
+  document.getElementById('statScore').textContent=(checked?Math.round(sum/checked):0)+'%';
+}
+
+document.addEventListener('input',e=>{
+  if(e.target.matches('[data-answer]')){
+    localStorage.setItem(LS+'a:'+e.target.dataset.answer,e.target.value);
+  }
+});
+
+document.addEventListener('click',e=>{
+  const check=e.target.closest('[data-check]');
+  const keyBtn=e.target.closest('[data-keybtn]');
+  const clear=e.target.closest('[data-clear]');
+
+  if(check){
+    const k=check.dataset.check;
+    const txt=document.querySelector(`[data-answer="${k}"]`).value;
+    if(!txt.trim()){alert('Введите ответ');return}
+    const data=scoreAnswer(txt,taskMap.get(k));
+    saveResult(k,data);
+    showResult(k,data);
+    updateStats();
+  }
+
+  if(keyBtn){
+    document.getElementById('key-'+keyBtn.dataset.keybtn).classList.toggle('open');
+  }
+
+  if(clear){
+    const k=clear.dataset.clear;
+    document.querySelector(`[data-answer="${k}"]`).value='';
+    localStorage.removeItem(LS+'a:'+k);
+    localStorage.removeItem(LS+'r:'+k);
+    const r=document.getElementById('result-'+k);
+    r.className='result';
+    r.innerHTML='';
+    document.getElementById('key-'+k).classList.remove('open');
+    updateStats();
+  }
+});
+
+function observe(){
+  const links=[...document.querySelectorAll('.archive-link')];
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        links.forEach(a=>a.classList.remove('active'));
+        const n=en.target.dataset.ticket;
+        document.getElementById('nav-ticket-'+n)?.classList.add('active');
+      }
+    });
+  },{rootMargin:'-30% 0px -55% 0px'});
+  document.querySelectorAll('.ticket').forEach(s=>obs.observe(s));
+}
+
+document.getElementById('toggleKeys').onclick=()=>{
+  document.body.classList.toggle('show-keys');
+  document.getElementById('toggleKeys').textContent=document.body.classList.contains('show-keys')?'Скрыть ключи':'Показать ключи';
+};
+
+document.getElementById('themeToggle').onclick=()=>{
+  document.body.classList.toggle('light');
+  localStorage.setItem(LS+'theme',document.body.classList.contains('light')?'light':'dark');
+  document.getElementById('themeToggle').textContent=document.body.classList.contains('light')?'Тёмная тема':'Светлая тема';
+};
+
+if(localStorage.getItem(LS+'theme')==='light'){
+  document.body.classList.add('light');
+  document.getElementById('themeToggle').textContent='Тёмная тема';
+}
+
+document.getElementById('randomTicket').onclick=()=>{
+  const n=Math.floor(Math.random()*10)+1;
+  document.getElementById('ticket-'+n).scrollIntoView({behavior:'smooth'});
+};
+
+document.getElementById('searchInput').oninput=e=>{
+  const q=norm(e.target.value);
+  document.querySelectorAll('.ticket').forEach(t=>{
+    t.style.display=!q||norm(t.textContent).includes(q)?'':'none';
+  });
+};
+
+const memoModal=document.getElementById('memoModal');
+document.getElementById('openMemo').onclick=()=>memoModal.classList.add('open');
+document.getElementById('closeMemo').onclick=()=>memoModal.classList.remove('open');
+memoModal.onclick=e=>{if(e.target===memoModal)memoModal.classList.remove('open')};
+
+const reportModal=document.getElementById('reportModal');
+const reportContent=document.getElementById('reportContent');
+
+function buildReport(){
+  let checked=0;
+  let good=0;
+  let sum=0;
+  let empty=0;
+  let rows=[];
+
+  taskMap.forEach((item,k)=>{
+    const answer=localStorage.getItem(LS+'a:'+k)||'';
+    const result=getResult(k);
+
+    if(!answer.trim()) empty++;
+
+    if(result){
+      checked++;
+      sum+=result.score;
+      if(result.score>=66) good++;
+    }
+
+    rows.push({
+      key:k,
+      title:item.title,
+      base:item.base,
+      score:result?result.score:null,
+      result,
+      answer
+    });
+  });
+
+  const total=taskMap.size;
+  const avg=checked?Math.round(sum/checked):0;
+  const weak=rows.filter(x=>x.result && x.result.score<66).slice(0,10);
+
+  reportContent.innerHTML=`
+    <div class="report-summary">
+      <div class="report-box"><strong>${total}</strong><span>заданий всего</span></div>
+      <div class="report-box"><strong>${checked}</strong><span>проверено</span></div>
+      <div class="report-box"><strong>${good}</strong><span>хороших ответов</span></div>
+      <div class="report-box"><strong>${avg}%</strong><span>средний результат</span></div>
+    </div>
+
+    <h3>Что доработать</h3>
+    <div class="report-list">
+      ${
+        weak.length
+        ? weak.map(x=>`
+          <div class="report-item">
+            <b>${x.base}</b><br>
+            ${x.title}<br>
+            Результат: <b>${x.score}%</b><br>
+            ${x.result.reason || ''}
+            ${x.result.miss && x.result.miss.length?'<br>Не хватает: '+x.result.miss.join(', '):''}
+          </div>
+        `).join('')
+        : '<div class="report-item">Слабых ответов пока нет.</div>'
+      }
+    </div>
+
+    <h3 style="margin-top:16px">Итог</h3>
+    <div class="report-item">
+      Заполнено: <b>${total-empty}</b> из <b>${total}</b>.<br>
+      Не заполнено: <b>${empty}</b>.<br>
+      Общий уровень: <b>${grade(avg)}</b>.
+    </div>
+  `;
+
+  return {total,checked,good,avg,empty,rows};
+}
+
+function reportText(){
+  const data=buildReport();
+  let text='Отчёт по тренировке\n';
+  text+='Дата: '+new Date().toLocaleString('ru-RU')+'\n\n';
+  text+='Всего заданий: '+data.total+'\n';
+  text+='Проверено: '+data.checked+'\n';
+  text+='Хороших ответов: '+data.good+'\n';
+  text+='Средний результат: '+data.avg+'%\n';
+  text+='Не заполнено: '+data.empty+'\n\n';
+
+  data.rows.forEach(x=>{
+    text+='------------------------------\n';
+    text+=x.base+'\n';
+    text+=x.title+'\n';
+    text+='Результат: '+(x.score===null?'не проверено':x.score+'%')+'\n';
+
+    if(x.result){
+      text+='Пояснение: '+(x.result.reason || '')+'\n';
+      if(x.result.miss && x.result.miss.length){
+        text+='Не хватает: '+x.result.miss.join(', ')+'\n';
+      }
+    }
+
+    text+='Ответ ученика: '+(x.answer || 'не заполнено')+'\n\n';
+  });
+
+  return text;
+}
+
+document.getElementById('openReport').onclick=()=>{
+  buildReport();
+  reportModal.classList.add('open');
+};
+
+document.getElementById('closeReport').onclick=()=>{
+  reportModal.classList.remove('open');
+};
+
+reportModal.onclick=e=>{
+  if(e.target===reportModal) reportModal.classList.remove('open');
+};
+
+document.getElementById('downloadReport').onclick=()=>{
+  const blob=new Blob([reportText()],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='otchet-po-biletam.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById('resetAll').onclick=()=>{
+  const ok=confirm('Сбросить все ответы, результаты и таймер?');
+  if(!ok) return;
+
+  Object.keys(localStorage).forEach(k=>{
+    if(k.startsWith(LS)){
+      localStorage.removeItem(k);
+    }
+  });
+
+  document.querySelectorAll('[data-answer]').forEach(t=>t.value='');
+  document.querySelectorAll('.result').forEach(r=>{
+    r.className='result';
+    r.innerHTML='';
+  });
+  document.querySelectorAll('.answer').forEach(a=>a.classList.remove('open'));
+
+  left=total;
+  localStorage.setItem(LS+'time',left);
+  showTime();
+  updateStats();
+};
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    memoModal.classList.remove('open');
+    reportModal.classList.remove('open');
+  }
+});
+
+const backTop=document.getElementById('backTop');
+backTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>backTop.classList.toggle('show',scrollY>500),{passive:true});
+
+let total=180*60;
+let left=Number(localStorage.getItem(LS+'time'))||total;
+let timer=null;
+
+function showTime(){
+  const m=Math.floor(left/60),s=left%60;
+  document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+document.getElementById('timerStart').onclick=()=>{
+  if(timer){
+    clearInterval(timer);
+    timer=null;
+    document.getElementById('timerStart').textContent='Старт';
+    return;
+  }
+
+  document.getElementById('timerStart').textContent='Пауза';
+  timer=setInterval(()=>{
+    left=Math.max(0,left-1);
+    localStorage.setItem(LS+'time',left);
+    showTime();
+
+    if(left<=0){
+      clearInterval(timer);
+      timer=null;
+      document.getElementById('timerStart').textContent='Старт';
+      alert('Время вышло');
+    }
+  },1000);
+};
+
+document.getElementById('timerReset').onclick=()=>{
+  clearInterval(timer);
+  timer=null;
+  left=total;
+  localStorage.setItem(LS+'time',left);
+  document.getElementById('timerStart').textContent='Старт';
+  showTime();
+};
+
+showTime();
+render();
+</script>
+</body>
+</html>
